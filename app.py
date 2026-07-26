@@ -32,6 +32,12 @@ c3.metric(
 
 # Convert Period to date for charts
 df["Period"] = pd.to_datetime(df["Period"], format="%b-%Y")
+# Create Profit Trend
+df["Profit_Trend"] = df["Net_Profit"].diff().apply(
+    lambda x: "Profit Grew" if x > 0 else "Profit Declined"
+)
+
+df.loc[0, "Profit_Trend"] = "No Previous Data"
 
 # ---------------- CHART 1 ----------------
 
